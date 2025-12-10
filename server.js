@@ -16,7 +16,13 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // Serve static files from data directory
 app.use(express.static(path.join(__dirname, 'data')));
 
-// Database connection config for MySQL ✨
+// ✨ [추가됨] 기본 화면('/') 접속 시 로그인 페이지(login.html)로 연결
+app.get('/', (req, res) => {
+    // data 폴더 안에 login.html 파일이 있어야 합니다.
+    res.sendFile(path.join(__dirname, 'data', 'login.html'));
+});
+
+// Database connection config for MySQL
 const dbConfig = {
     host: 'svc.sel3.cloudtype.app', // MySQL 서버 주소
     port: '31945',
@@ -33,8 +39,6 @@ let currentScore = 0;
 let measuring = false;
 let baseline = 0; // Baseline acceleration when measurement starts
 let baselineSet = false; // Flag to check if baseline is set
-
-// Routes
 
 // Register
 app.post('/register', async (req, res) => { // ✨ async 추가

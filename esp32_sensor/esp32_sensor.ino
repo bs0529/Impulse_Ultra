@@ -11,8 +11,8 @@ const char* ssid = "bssm_free";        // ← 사용할 WiFi 이름 (SSID)
 const char* password = "bssm_free";  // ← WiFi 암호
 
 // Server details - 다른 환경에서 사용하려면 서버 IP를 수정하세요
-const char* serverIP = "10.150.3.7"; // ← 서버 컴퓨터의 IP 주소
-const int serverPort = 3000;         // ← 포트 번호 (그대로 두세요)
+const char* serverIP = "impulse-qffy.onrender.com"; // ← 서버 컴퓨터의 IP 주소
+const int serverPort = 443;         // ← 포트 번호 (그대로 두세요)
 
 // Global objects
 MPU6050 mpu;
@@ -47,7 +47,7 @@ void setup() {
   Serial.println(serverIP);
 
   // Setup WebSocket
-  webSocket.begin(serverIP, serverPort, "/");
+  webSocket.beginSSL(serverIP, serverPort, "/");
   webSocket.onEvent(webSocketEvent);
   webSocket.setReconnectInterval(3000);
 
